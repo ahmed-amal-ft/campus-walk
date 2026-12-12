@@ -111,10 +111,48 @@
      "randomize": false
     },
     {
+     "id": "qn5vby0m",
+     "name": "qualification",
+     "nameAuto": false,
+     "code": "A3",
+     "type": "radio",
+     "title": "What is your highest completed qualification?",
+     "description": "",
+     "required": true,
+     "agent": "education",
+     "options": [
+      {
+       "label": "Secondary school or equivalent",
+       "value": "secondary"
+      },
+      {
+       "label": "Diploma",
+       "value": "diploma"
+      },
+      {
+       "label": "Bachelor's degree",
+       "value": "bachelor"
+      },
+      {
+       "label": "Master's degree",
+       "value": "master"
+      },
+      {
+       "label": "Doctorate",
+       "value": "doctorate"
+      }
+     ],
+     "allowOther": false,
+     "otherLabel": "Other",
+     "layout": "list",
+     "randomize": false,
+     "conditions": []
+    },
+    {
      "id": "qqlgxb10",
      "name": "role",
      "nameAuto": false,
-     "code": "A3",
+     "code": "A4",
      "type": "radio",
      "title": "What is your role on campus?",
      "description": "",
@@ -149,10 +187,55 @@
      "conditions": []
     },
     {
+     "id": "qarr96qs",
+     "name": "staff_type",
+     "nameAuto": false,
+     "code": "A5",
+     "type": "radio",
+     "title": "What kind of work do you do on campus?",
+     "description": "",
+     "required": true,
+     "agent": "role_subtype",
+     "options": [
+      {
+       "label": "Office or administrative work",
+       "value": "office"
+      },
+      {
+       "label": "Technical or laboratory work",
+       "value": "technical"
+      },
+      {
+       "label": "Facilities, maintenance or cleaning",
+       "value": "facilities"
+      },
+      {
+       "label": "Security",
+       "value": "security"
+      },
+      {
+       "label": "Food or retail service",
+       "value": "service"
+      }
+     ],
+     "allowOther": false,
+     "otherLabel": "Other",
+     "layout": "list",
+     "randomize": false,
+     "conditions": [
+      {
+       "q": "role",
+       "op": "eq",
+       "value": "staff"
+      }
+     ],
+     "match": "all"
+    },
+    {
      "id": "qgehmbe4",
      "name": "ug_stage",
      "nameAuto": false,
-     "code": "A4",
+     "code": "A6",
      "type": "radio",
      "title": "Which describes your stage?",
      "description": "",
@@ -197,7 +280,7 @@
      "id": "quv62n83",
      "name": "residence",
      "nameAuto": false,
-     "code": "A5",
+     "code": "A7",
      "type": "radio",
      "title": "Are you a resident or a non-resident student?",
      "description": "",
@@ -227,10 +310,67 @@
      "match": "all"
     },
     {
+     "id": "qsy4lkt9",
+     "name": "academic_rank",
+     "nameAuto": false,
+     "code": "A8",
+     "type": "radio",
+     "title": "What is your academic position?",
+     "description": "",
+     "required": true,
+     "agent": "role_subtype",
+     "options": [
+      {
+       "label": "Teaching assistant or demonstrator",
+       "value": "ta"
+      },
+      {
+       "label": "Assistant lecturer",
+       "value": "al"
+      },
+      {
+       "label": "Lecturer or assistant professor",
+       "value": "lecturer"
+      },
+      {
+       "label": "Associate professor",
+       "value": "assoc"
+      },
+      {
+       "label": "Professor",
+       "value": "prof"
+      },
+      {
+       "label": "Part-timer (Bsc.)",
+       "value": "ptb"
+      },
+      {
+       "label": "Part-timer (Msc.)",
+       "value": "ptm"
+      },
+      {
+       "label": "part-timer (PhD)",
+       "value": "ptp"
+      }
+     ],
+     "allowOther": false,
+     "otherLabel": "Other",
+     "layout": "list",
+     "randomize": false,
+     "conditions": [
+      {
+       "q": "role",
+       "op": "eq",
+       "value": "academic"
+      }
+     ],
+     "match": "all"
+    },
+    {
      "id": "q8gm9zim",
      "name": "commute_mode",
      "nameAuto": false,
-     "code": "A6",
+     "code": "A9",
      "type": "radio",
      "title": "How do you come to AAST campus?",
      "description": "",
@@ -287,7 +427,7 @@
      "id": "qow0obzw",
      "name": "how_do_you_leave_aast_campus",
      "nameAuto": true,
-     "code": "A7",
+     "code": "A10",
      "type": "radio",
      "title": "How do you leave AAST campus?",
      "description": "",
@@ -343,7 +483,7 @@
      "id": "qp8yc7e3",
      "name": "days_per_week",
      "nameAuto": false,
-     "code": "A8",
+     "code": "A11",
      "type": "radio",
      "title": "How many days a week are you on campus?",
      "description": "",
@@ -385,195 +525,10 @@
      "match": "all"
     },
     {
-     "id": "qsy4lkt9",
-     "name": "academic_rank",
-     "nameAuto": false,
-     "code": "A9",
-     "type": "radio",
-     "title": "What is your academic position?",
-     "description": "",
-     "required": true,
-     "agent": "role_subtype",
-     "options": [
-      {
-       "label": "Teaching assistant or demonstrator",
-       "value": "ta"
-      },
-      {
-       "label": "Assistant lecturer",
-       "value": "al"
-      },
-      {
-       "label": "Lecturer or assistant professor",
-       "value": "lecturer"
-      },
-      {
-       "label": "Associate professor",
-       "value": "assoc"
-      },
-      {
-       "label": "Professor",
-       "value": "prof"
-      },
-      {
-       "label": "Part-timer (Bsc.)",
-       "value": "ptb"
-      },
-      {
-       "label": "Part-timer (Msc.)",
-       "value": "ptm"
-      },
-      {
-       "label": "part-timer (PhD)",
-       "value": "ptp"
-      }
-     ],
-     "allowOther": false,
-     "otherLabel": "Other",
-     "layout": "list",
-     "randomize": false,
-     "conditions": [
-      {
-       "q": "role",
-       "op": "eq",
-       "value": "academic"
-      }
-     ],
-     "match": "all"
-    },
-    {
-     "id": "qarr96qs",
-     "name": "staff_type",
-     "nameAuto": false,
-     "code": "A10",
-     "type": "radio",
-     "title": "What kind of work do you do on campus?",
-     "description": "",
-     "required": true,
-     "agent": "role_subtype",
-     "options": [
-      {
-       "label": "Office or administrative work",
-       "value": "office"
-      },
-      {
-       "label": "Technical or laboratory work",
-       "value": "technical"
-      },
-      {
-       "label": "Facilities, maintenance or cleaning",
-       "value": "facilities"
-      },
-      {
-       "label": "Security",
-       "value": "security"
-      },
-      {
-       "label": "Food or retail service",
-       "value": "service"
-      }
-     ],
-     "allowOther": false,
-     "otherLabel": "Other",
-     "layout": "list",
-     "randomize": false,
-     "conditions": [
-      {
-       "q": "role",
-       "op": "eq",
-       "value": "staff"
-      }
-     ],
-     "match": "all"
-    },
-    {
-     "id": "qqjxxu9n",
-     "name": "visit_purpose",
-     "nameAuto": false,
-     "code": "A11",
-     "type": "radio",
-     "title": "What is the main reason for your visit?",
-     "description": "",
-     "required": true,
-     "agent": "role_subtype",
-     "options": [
-      {
-       "label": "Prospective student or family",
-       "value": "prospective"
-      },
-      {
-       "label": "Event, conference or exhibition",
-       "value": "event"
-      },
-      {
-       "label": "Business or meeting",
-       "value": "business"
-      },
-      {
-       "label": "A service (office, clinic, bank)",
-       "value": "service"
-      },
-      {
-       "label": "Accompanying someone",
-       "value": "companion"
-      }
-     ],
-     "allowOther": false,
-     "otherLabel": "Other",
-     "layout": "list",
-     "randomize": false,
-     "conditions": [
-      {
-       "q": "role",
-       "op": "eq",
-       "value": "visitor"
-      }
-     ],
-     "match": "all"
-    },
-    {
-     "id": "qn5vby0m",
-     "name": "qualification",
-     "nameAuto": false,
-     "code": "A12",
-     "type": "radio",
-     "title": "What is your highest completed qualification?",
-     "description": "",
-     "required": true,
-     "agent": "education",
-     "options": [
-      {
-       "label": "Secondary school or equivalent",
-       "value": "secondary"
-      },
-      {
-       "label": "Diploma",
-       "value": "diploma"
-      },
-      {
-       "label": "Bachelor's degree",
-       "value": "bachelor"
-      },
-      {
-       "label": "Master's degree",
-       "value": "master"
-      },
-      {
-       "label": "Doctorate",
-       "value": "doctorate"
-      }
-     ],
-     "allowOther": false,
-     "otherLabel": "Other",
-     "layout": "list",
-     "randomize": false,
-     "conditions": []
-    },
-    {
      "id": "qdubaen3",
      "name": "main_faculty",
      "nameAuto": false,
-     "code": "A13",
+     "code": "A12",
      "type": "text",
      "title": "Which faculty or building do you mainly go to? Write \"none\" if there is not.",
      "description": "",
@@ -1679,7 +1634,7 @@
      "nameAuto": false,
      "code": "C9",
      "type": "radio",
-     "title": "How would you describe your usual walking pace?",
+     "title": "How would you describe your usual walking Speed?",
      "description": "",
      "required": true,
      "agent": "walking_speed",
@@ -23020,7 +22975,7 @@
   }
  },
  "mig9": true,
- "savedAt": "2026-12-09T21:11:53.849Z",
+ "savedAt": "2026-12-12T18:37:42.659Z",
  "mig_noLrs": true,
  "mig_mapAcc": true,
  "mig_mapAcc1": true,

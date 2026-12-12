@@ -7,63 +7,58 @@ A1,age,age_group,radio,36_50,36 to 50
 A1,age,age_group,radio,50plus,Over 50
 A2,sex,sex,radio,f,Female
 A2,sex,sex,radio,m,Male
-A3,role,role,radio,ug,Undergraduate student
-A3,role,role,radio,pg,Postgraduate student
-A3,role,role,radio,academic,Academic staff
-A3,role,role,radio,staff,Administrative or support staff
-A3,role,role,radio,visitor,Visitor
-A4,ug_stage,role_subtype,radio,y1,Freshman: 1st year
-A4,ug_stage,role_subtype,radio,y2,Sophomore: 2nd year
-A4,ug_stage,role_subtype,radio,y3,Junior: 3rd year
-A4,ug_stage,role_subtype,radio,y4,Senior: 4th year
-A4,ug_stage,role_subtype,radio,y5,5th year or above
-A5,residence,residence,radio,nonres,Non-resident student (I come to campus)
-A5,residence,residence,radio,res,Resident student (I live on campus)
-A6,commute_mode,commute_mode,radio,come_car,Car
-A6,commute_mode,commute_mode,radio,come_bus,College bus
-A6,commute_mode,commute_mode,radio,come_public,Public transport
-A6,commute_mode,commute_mode,radio,come_taxi,Taxi
-A6,commute_mode,commute_mode,radio,come_toktok,Toktok
-A6,commute_mode,commute_mode,radio,come_onfoot,On foot
-A6,commute_mode,commute_mode,radio,come_rhcar,Ride-hailing (Uber-Careem or any similar to them)
-A6,commute_mode,commute_mode,radio,come_rhbus,Ride-hailing (SWVL or any similar to it)
-A7,how_do_you_leave_aast_campus,,radio,leave_car,Car
-A7,how_do_you_leave_aast_campus,,radio,leave_cbus,College bus
-A7,how_do_you_leave_aast_campus,,radio,leave_pub,Public transport
-A7,how_do_you_leave_aast_campus,,radio,leave_taxi,Taxi
-A7,how_do_you_leave_aast_campus,,radio,leave_toktok,Toktok
-A7,how_do_you_leave_aast_campus,,radio,leave_foot,On foot
-A7,how_do_you_leave_aast_campus,,radio,leave_rhcar,Ride-hailing (Uber-Careem or any similar to them)
-A7,how_do_you_leave_aast_campus,,radio,leave_rhbus,Ride-hailing (SWVL or any similar to it)
-A8,days_per_week,visit_frequency,radio,d0,Less than once a week
-A8,days_per_week,visit_frequency,radio,d1,1 day
-A8,days_per_week,visit_frequency,radio,d2,2 to 3 days
-A8,days_per_week,visit_frequency,radio,d4,4 to 5 days
-A8,days_per_week,visit_frequency,radio,d6,6 to 7 days
-A9,academic_rank,role_subtype,radio,ta,Teaching assistant or demonstrator
-A9,academic_rank,role_subtype,radio,al,Assistant lecturer
-A9,academic_rank,role_subtype,radio,lecturer,Lecturer or assistant professor
-A9,academic_rank,role_subtype,radio,assoc,Associate professor
-A9,academic_rank,role_subtype,radio,prof,Professor
-A9,academic_rank,role_subtype,radio,ptb,Part-timer (Bsc.)
-A9,academic_rank,role_subtype,radio,ptm,Part-timer (Msc.)
-A9,academic_rank,role_subtype,radio,ptp,part-timer (PhD)
-A10,staff_type,role_subtype,radio,office,Office or administrative work
-A10,staff_type,role_subtype,radio,technical,Technical or laboratory work
-A10,staff_type,role_subtype,radio,facilities,"Facilities, maintenance or cleaning"
-A10,staff_type,role_subtype,radio,security,Security
-A10,staff_type,role_subtype,radio,service,Food or retail service
-A11,visit_purpose,role_subtype,radio,prospective,Prospective student or family
-A11,visit_purpose,role_subtype,radio,event,"Event, conference or exhibition"
-A11,visit_purpose,role_subtype,radio,business,Business or meeting
-A11,visit_purpose,role_subtype,radio,service,"A service (office, clinic, bank)"
-A11,visit_purpose,role_subtype,radio,companion,Accompanying someone
-A12,qualification,education,radio,secondary,Secondary school or equivalent
-A12,qualification,education,radio,diploma,Diploma
-A12,qualification,education,radio,bachelor,Bachelor's degree
-A12,qualification,education,radio,master,Master's degree
-A12,qualification,education,radio,doctorate,Doctorate
-A13,main_faculty,main_faculty,text,(text),free text
+A3,qualification,education,radio,secondary,Secondary school or equivalent
+A3,qualification,education,radio,diploma,Diploma
+A3,qualification,education,radio,bachelor,Bachelor's degree
+A3,qualification,education,radio,master,Master's degree
+A3,qualification,education,radio,doctorate,Doctorate
+A4,role,role,radio,ug,Undergraduate student
+A4,role,role,radio,pg,Postgraduate student
+A4,role,role,radio,academic,Academic staff
+A4,role,role,radio,staff,Administrative or support staff
+A4,role,role,radio,visitor,Visitor
+A5,staff_type,role_subtype,radio,office,Office or administrative work
+A5,staff_type,role_subtype,radio,technical,Technical or laboratory work
+A5,staff_type,role_subtype,radio,facilities,"Facilities, maintenance or cleaning"
+A5,staff_type,role_subtype,radio,security,Security
+A5,staff_type,role_subtype,radio,service,Food or retail service
+A6,ug_stage,role_subtype,radio,y1,Freshman: 1st year
+A6,ug_stage,role_subtype,radio,y2,Sophomore: 2nd year
+A6,ug_stage,role_subtype,radio,y3,Junior: 3rd year
+A6,ug_stage,role_subtype,radio,y4,Senior: 4th year
+A6,ug_stage,role_subtype,radio,y5,5th year or above
+A7,residence,residence,radio,nonres,Non-resident student (I come to campus)
+A7,residence,residence,radio,res,Resident student (I live on campus)
+A8,academic_rank,role_subtype,radio,ta,Teaching assistant or demonstrator
+A8,academic_rank,role_subtype,radio,al,Assistant lecturer
+A8,academic_rank,role_subtype,radio,lecturer,Lecturer or assistant professor
+A8,academic_rank,role_subtype,radio,assoc,Associate professor
+A8,academic_rank,role_subtype,radio,prof,Professor
+A8,academic_rank,role_subtype,radio,ptb,Part-timer (Bsc.)
+A8,academic_rank,role_subtype,radio,ptm,Part-timer (Msc.)
+A8,academic_rank,role_subtype,radio,ptp,part-timer (PhD)
+A9,commute_mode,commute_mode,radio,come_car,Car
+A9,commute_mode,commute_mode,radio,come_bus,College bus
+A9,commute_mode,commute_mode,radio,come_public,Public transport
+A9,commute_mode,commute_mode,radio,come_taxi,Taxi
+A9,commute_mode,commute_mode,radio,come_toktok,Toktok
+A9,commute_mode,commute_mode,radio,come_onfoot,On foot
+A9,commute_mode,commute_mode,radio,come_rhcar,Ride-hailing (Uber-Careem or any similar to them)
+A9,commute_mode,commute_mode,radio,come_rhbus,Ride-hailing (SWVL or any similar to it)
+A10,how_do_you_leave_aast_campus,,radio,leave_car,Car
+A10,how_do_you_leave_aast_campus,,radio,leave_cbus,College bus
+A10,how_do_you_leave_aast_campus,,radio,leave_pub,Public transport
+A10,how_do_you_leave_aast_campus,,radio,leave_taxi,Taxi
+A10,how_do_you_leave_aast_campus,,radio,leave_toktok,Toktok
+A10,how_do_you_leave_aast_campus,,radio,leave_foot,On foot
+A10,how_do_you_leave_aast_campus,,radio,leave_rhcar,Ride-hailing (Uber-Careem or any similar to them)
+A10,how_do_you_leave_aast_campus,,radio,leave_rhbus,Ride-hailing (SWVL or any similar to it)
+A11,days_per_week,visit_frequency,radio,d0,Less than once a week
+A11,days_per_week,visit_frequency,radio,d1,1 day
+A11,days_per_week,visit_frequency,radio,d2,2 to 3 days
+A11,days_per_week,visit_frequency,radio,d4,4 to 5 days
+A11,days_per_week,visit_frequency,radio,d6,6 to 7 days
+A12,main_faculty,main_faculty,text,(text),free text
 L1,what_is_this_building_called,,radio,l1_int_sim,Integrated Simulator Complex
 L1,what_is_this_building_called,,radio,l1_wo,Workshop
 L1,what_is_this_building_called,,radio,l1_pl,Planetarium
