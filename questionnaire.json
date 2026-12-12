@@ -1332,7 +1332,7 @@
        },
        {
         "key": "comfort",
-        "text": "This path is comfortable to walk along.",
+        "text": "This path is comfortable to walk along (i.e. this path facilitates walking)",
         "labels": [
          "Strongly disagree",
          "Disagree",
@@ -22975,7 +22975,7 @@
   }
  },
  "mig9": true,
- "savedAt": "2026-12-12T18:37:42.659Z",
+ "savedAt": "2026-12-12T20:17:14.111Z",
  "mig_noLrs": true,
  "mig_mapAcc": true,
  "mig_mapAcc1": true,
