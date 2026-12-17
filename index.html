@@ -266,7 +266,7 @@ const css=`
 .seg.can{cursor:pointer}
 .seg.can .vis{stroke:var(--m-tap);stroke-dasharray:var(--m-tap-dash,2) var(--m-tap-gap,4);stroke-width:var(--m-tap-w,calc(var(--m-seg-w) * 1.25));animation:m-march 1s linear infinite}
 .seg.on .vis{stroke:var(--m-route);stroke-width:var(--m-route-w);stroke-dasharray:none;animation:none}
-.seg.fade .vis{opacity:.35}
+.seg.fade .vis{opacity:.75}
 .seg.cur .vis{stroke:var(--m-route);stroke-width:var(--m-cur-w);opacity:1}
 @keyframes m-march{to{stroke-dashoffset:calc(-1px * (var(--m-tap-dash,2) + var(--m-tap-gap,4)))}}
 @media (prefers-reduced-motion:reduce){.seg.can .vis{animation:none}}
@@ -812,7 +812,7 @@ function makeMapTask(q,store,changed){
     if(done)M.trips.forEach((t,ti)=>!t.skipped&&t.path.forEach(p=>{if(!onSet.has(p.id))onSet.set(p.id,ti);}));
     else if(rating)tr.path.forEach(p=>onSet.set(p.id,M.t));else tr.path.forEach(p=>onSet.set(p.id,M.t));
     Object.entries(H.segG).forEach(([id,g])=>{g.setAttribute('class','seg'+(can.includes(id)?' can':'')+(onSet.has(id)?' on':'')+(rating&&cur&&id!==cur.id?' fade':'')+(cur&&id===cur.id?' cur':''));
-      const v0=g.querySelector('.vis');v0.style.strokeOpacity='';v0.style.strokeWidth='';v0.style.animationDirection='';if(can.includes(id)){const e=endNode(tr),n=(MAP.nodes||[]).find(x=>x.id===e),P=SEGBY[id].pts,A=P[0],Z=P[P.length-1];if(n&&Math.hypot(A[0]-n.x,A[1]-n.y)>Math.hypot(Z[0]-n.x,Z[1]-n.y))v0.style.animationDirection='reverse';}v0.style.stroke=((done||rating)&&onSet.has(id))?tc(onSet.get(id)):'';});if(!done){const busy=new Set(tr.path.map(p=>p.id).concat(can));M.trips.forEach((t0,ti)=>{if(ti===M.t||t0.skipped||!t0.done)return;t0.path.forEach(p=>{if(busy.has(p.id))return;const g=H.segG[p.id];if(!g)return;const v=g.querySelector('.vis');v.style.stroke=tc(ti);v.style.strokeOpacity='0.4';v.style.strokeWidth=(+H.params.routeW||8)+'px';});});}
+      const v0=g.querySelector('.vis');v0.style.strokeOpacity='';v0.style.strokeWidth='';v0.style.animationDirection='';if(can.includes(id)){const e=endNode(tr),n=(MAP.nodes||[]).find(x=>x.id===e),P=SEGBY[id].pts,A=P[0],Z=P[P.length-1];if(n&&Math.hypot(A[0]-n.x,A[1]-n.y)>Math.hypot(Z[0]-n.x,Z[1]-n.y))v0.style.animationDirection='reverse';}v0.style.stroke=((done||rating)&&onSet.has(id))?tc(onSet.get(id)):'';});if(!done){const busy=new Set(tr.path.map(p=>p.id).concat(can));M.trips.forEach((t0,ti)=>{if(ti===M.t||t0.skipped||!t0.done)return;t0.path.forEach(p=>{if(busy.has(p.id))return;const g=H.segG[p.id];if(!g)return;const v=g.querySelector('.vis');v.style.stroke=tc(ti);v.style.strokeOpacity='0.95';v.style.strokeWidth=(+H.params.routeW||8)+'px';});});}
     H.gNum.innerHTML='';H.gArrow.innerHTML='';
     const lmPh=M.phase==='landmarks';
     if(!rating&&!done&&!lmPh)tr.path.forEach((p,i)=>{const m=MapLib.ptAt(SEGBY[p.id].pts,.5);const g=MapLib.sv('g',{class:'num'},H.gNum);const nr=(cfg.badgeR===''||cfg.badgeR==null)?Math.max(3.2,H.params.poiR*1.5):Math.max(0,+cfg.badgeR),nf=(cfg.badgeFont===''||cfg.badgeFont==null)?+(nr*1.45).toFixed(2):Math.max(0,+cfg.badgeFont);MapLib.sv('circle',{cx:m.x,cy:m.y,r:nr},g);MapLib.sv('text',{x:m.x,y:+(m.y+nf*0.35).toFixed(2),'text-anchor':'middle',style:'font-size:'+nf+'px'},g,String(i+1));});
