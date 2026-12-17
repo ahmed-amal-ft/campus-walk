@@ -844,7 +844,7 @@ function makeMapTask(q,store,changed){
     if(M.phase==='origin'){panel.append(eb,h('h3',{text:tr.prompt||'Where does this walk start?'}),h('p',{class:'hint',text:T.map_pickStart}),
         (cfg.allowSkip!==false||M.t>0)?h('div',{class:'row'},M.t>0?h('button',{type:'button',class:'btn',text:'← '+T.map_prevWalk,on:{click:()=>openTrip(M.t-1)}}):null,
           h('button',{type:'button',class:'btn',text:T.map_cantRoute||"I can't draw this route",on:{click:cantRoute}}),cfg.allowSkip!==false?h('button',{type:'button',class:'btn',text:T.map_skip,on:{click:()=>{tr.skipped=true;tr.origin=tr.dest=null;tr.path=[];tr.landmarks=[];tr.lmNone=false;nextTrip();}}}):null):null);}
-    else if(M.phase==='dest'){panel.append(eb,h('h3',{text:T.map_destQ}),od(tr),h('p',{class:'hint',text:T.map_destHint}),h('div',{class:'row'},pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{tr.origin=null;tr.path=[];M.phase='origin';render();}),h('button',{type:'button',class:'btn',text:T.map_cantRoute||"I can't draw this route",on:{click:cantRoute}})));}
+    else if(M.phase==='dest'){panel.append(eb,h('h3',{text:T.map_destQ}),od(tr),h('p',{class:'hint',text:T.map_destHint}),h('div',{class:'row'},pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{tr.origin=null;tr.path=[];M.phase='origin';render();})));}
     else if(M.phase==='route'){const reached=endNode(tr)===pNode(tr.dest);
       panel.append(eb,h('h3',{text:T.map_routeQ}),od(tr),h('p',{class:'hint',text:T.map_routeHint}),
         h('div',{class:'chiplist'},tr.path.length?tr.path.map((s,i)=>h('span',{class:'chip',text:(i+1)+' · '+(SEGBY[s.id].name||s.id)})):h('span',{class:'hint',text:T.map_noPaths})),
@@ -852,7 +852,7 @@ function makeMapTask(q,store,changed){
           h('button',{type:'button',class:'btn',disabled:!tr.path.length,text:T.map_clear,on:{click:()=>{tr.path=[];render();}}}),
           h('button',{type:'button',class:'btn',text:T.map_reset,on:{click:()=>{resetTrip(tr);render();}}}),
           pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{resetTrip(tr);render();}),
-          pinBtn('dest','#C2253B',T.map_changeDest,()=>{tr.dest=null;M.phase='dest';M.msg='';render();}),h('button',{type:'button',class:'btn',text:T.map_cantRoute||"I can't draw this route",on:{click:cantRoute}}),
+          pinBtn('dest','#C2253B',T.map_changeDest,()=>{tr.dest=null;M.phase='dest';M.msg='';render();}),
           h('button',{type:'button',class:'btn primary',disabled:!reached,text:reached?T.map_done:T.map_reach,on:{click:afterRoute}})));}
     else if(M.phase==='landmarks'){
       panel.append(eb,h('h3',{text:T.map_lmQ}),od(tr),h('p',{class:'hint',text:fmt(T.map_lmHint,{n:maxLm})}),
