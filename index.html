@@ -207,6 +207,36 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .trip{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;font-size:14px}
 .trip .sw{width:14px;height:14px;border-radius:3px;margin-top:4px}
 .mt-msg{font-size:13.5px;color:var(--bad);min-height:1.2em}
+.sgcards{display:flex;flex-direction:column;gap:6px}
+.sgitem{border:2px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;transition:border-color .15s,background .15s}
+.sgitem:hover,.sgitem:focus-within{border-color:var(--sg)}
+.sgitem.on{border-color:var(--sg);background:color-mix(in srgb,var(--sg) 9%,var(--surface))}
+.sgitem .sgcard{border:0;border-radius:0;background:none;box-shadow:none;padding:8px 12px;grid-template-columns:30px 1fr;gap:0 12px}
+.sgitem .sgcard .sgl{width:30px;height:30px;font-size:14px;grid-row:span 2}
+.sgact{padding:10px 12px;justify-content:center;display:flex;flex-direction:column;gap:8px}
+.sgd{font-size:12.5px;color:var(--muted)}
+.sgown{align-self:stretch;justify-content:center}
+.rsum{font-size:14px}
+.edsteps{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.edsteps li::marker{font-weight:700;color:var(--accent)}
+.row.grid2,.row.grid3{display:grid;gap:8px;align-items:stretch}.row.grid2{grid-template-columns:1fr 1fr}.row.grid3{grid-template-columns:1fr 1fr 1fr}
+.row.grid2 .btn,.row.grid3 .btn,.btn.wide,.sgown{box-sizing:border-box;min-width:0;min-height:48px;justify-content:center;text-align:center;font-size:14px;padding:8px 8px;line-height:1.2;width:100%}
+.sgact .row.grid2 .btn{min-height:40px;font-size:13.5px;padding:6px 6px}
+.row.grid3 .btn{font-size:13px;padding:8px 4px;gap:6px}
+.row.grid3 .btn span[aria-hidden]{margin-inline-end:0!important}
+.mt-msg.info{color:var(--ink);background:var(--accent-soft);padding:8px 10px;border-radius:8px}
+.sgcard{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;text-align:start;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .15s,background .15s,box-shadow .15s}
+.sgcard:hover,.sgcard:focus-visible{border-color:var(--sg)}
+.sgcard[aria-pressed=true]{border-color:var(--sg);background:color-mix(in srgb,var(--sg) 10%,var(--surface));box-shadow:0 0 0 1px var(--sg)}
+.sgcard .sgl{grid-row:span 3;width:34px;height:34px;border-radius:50%;background:var(--sg);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;font-family:var(--f-mono)}
+.sgcard .sgt{font-weight:600;font-size:15px}
+.sgcard .sgm{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+.sgcard .sgd{font-size:12.5px;color:var(--muted)}
+.mapwrap .sugg{pointer-events:none}
+.how{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.how button{flex:1;padding:9px 6px;line-height:1.2;border:0;background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;font-size:14px;font-weight:500}
+.how button+button{border-inline-start:1.5px solid var(--line)}
+.how button[aria-pressed=true]{background:var(--accent);color:#fff}
 /* walk task: guide (heading and hint) and controls (answers and buttons) are two parts of the side panel */
 .mt-head,.mt-body{display:flex;flex-direction:column;gap:14px;min-width:0}
 /* phones: question title, guide, map and controls are separate boxes, in that order */
@@ -392,7 +422,7 @@ const S=Q.settings||{}, TH=S.theme||{}, pages=Q.pages||[];
 const MS=S.mapStyle||{};
 if(MAP){const p={};if(+MS.circleR>0)p.odR=+MS.circleR;if(+MS.segW>0)p.segW=+MS.segW;
   if(Object.keys(p).length){const th=MAP.theme||{};MAP.theme=Object.assign({},th,{params:Object.assign({},th.params,p)});}}
-const DEFAULT_UI={map_cantRoute:"I can't draw this route",map_cantRouteDone:'Could not draw this route',map_lmUnknown:"I couldn't identify the landmarks on the map",map_lmRateQ:'How distinctive is this landmark (easy to tell apart from its surroundings)?',map_lmRateNeed:'Rate each landmark to continue',map_twoFingers:'Use two fingers to move the map',map_navTouch:'Zoom with + and −. To move a zoomed map, use two fingers (one finger scrolls the page).',map_navMouse:'Zoom with + and − (or Ctrl + scroll). When zoomed in, drag the map or use the arrows to move it.',map_panUp:'Move up',map_panDown:'Move down',map_panLeft:'Move left',map_panRight:'Move right',map_lockNext:'Finish all walks and path ratings to continue',
+const DEFAULT_UI={map_numLast:'Only the last numbered circle can be removed. Use "Undo last" to go back step by step.',map_edTitle:'Edit your route',map_edIntro:'Change only the part that is different from the way you walk. Follow these steps:',map_ed1:'1. Remove the part you do not walk: press "Undo last", or tap the last numbered circle on the map.',map_ed2:'2. Add your own way: tap the dashed paths one after another until you reach the red circle.',map_ed3:'3. Press "Done" when the route is the way you walk.',map_edCut:'Route kept up to circle {n}. Now tap the dashed paths to add your way.',map_viSug:'Suggested routes',map_viHow:'How do you want to draw it?',map_viPath:'Tap path by path',map_viVia:'Tap places along the way',map_viHint:'Tap the places you walk past, in order, and finish at the red pin. The faint coloured lines are the suggested routes, to help you. We join them with the shortest way. Tap a place already on your route to go back to it. To choose every path yourself, switch to "Tap path by path".',map_viNoStops:'No stops yet. Tap a place on the map.',map_viHere:'You are already at this place. Tap another one.',map_viNone:'No walkable connection to that place from here. Try another place.',map_viTapPlace:'In this mode tap the places (circles). To choose paths one by one, switch to "Tap path by path".',map_sgQ:'Which of these is the way you usually walk?',map_sgHint:'Tap a route here or on the map to see it, then confirm it. None right? Edit one or draw your own.',map_sgMetric:'Shortest',map_sgMetricD:'Least walking distance',map_sgAngular:'Straightest',map_sgAngularD:'Smoothest, least change of direction',map_sgTurns:'Fewest turns',map_sgTurnsD:'Fewest changes of direction, easiest to remember',map_sgMulti:'Best on more than one count',map_sgAlt:'Alternative',map_sgAltD:'A different way, with a moderate number of paths',map_sgPaths1:'1 path',map_sgPathsN:'{n} paths',map_sgTurns0:'no turns',map_sgTurns1:'1 turn',map_sgTurnsN:'{n} turns',map_sgRoute:'Proposed route {x}',map_sgYes:'Yes, this is my route',map_sgEdit:'Edit this route',map_sgDraw:'None of these: let me draw my own paths',map_sgNone:'Tap one of the routes above to continue.',map_sgLoaded:'Route {x} is loaded. Press Done to keep it, or tap its last path to remove steps and choose another way.',map_sgAgain:'See suggested routes',map_sgOnMap:'Suggested routes are shown on the map. You can also tap a route on the map to select it.',map_cantRoute:"I can't draw this route",map_cantRouteDone:'Could not draw this route',map_lmUnknown:"I couldn't identify the landmarks on the map",map_lmRateQ:'How distinctive is this landmark (easy to tell apart from its surroundings)?',map_lmRateNeed:'Rate each landmark to continue',map_twoFingers:'Use two fingers to move the map',map_navTouch:'Zoom with + and −. To move a zoomed map, use two fingers (one finger scrolls the page).',map_navMouse:'Zoom with + and − (or Ctrl + scroll). When zoomed in, drag the map or use the arrows to move it.',map_panUp:'Move up',map_panDown:'Move down',map_panLeft:'Move left',map_panRight:'Move right',map_lockNext:'Finish all walks and path ratings to continue',
  start:'Start',next:'Next',back:'Back',submit:'Submit',sending:'Sending…',retry:'Try again',
  required:'Please answer this question.',pickAtLeast:'Pick at least {n}.',pickAtMost:'Pick at most {n}.',answerAll:'Please answer every row.',
  tooShort:'Please write at least {n} characters.',tooLong:'Please keep it under {n} characters.',invalidEmail:'Enter a valid email address.',
@@ -405,7 +435,7 @@ const DEFAULT_UI={map_cantRoute:"I can't draw this route",map_cantRouteDone:'Cou
  theme:'Theme',
  map_missing:'No campus map has been added to this questionnaire yet.',map_unfinished:'Please finish the map task before continuing.',
  map_skip:"I don't walk on campus at this time",map_pickStart:'Tap one of the named places on the map.',map_destQ:'Where are you going?',map_destHint:'Tap the place you walk to. Tap the green pin again to change the start.',
- map_routeQ:'Show the way you usually walk',map_routeHint:'Starting at the green pin, tap the paths one after another. Only paths that touch the end of your route can be tapped; they show as dotted lines. Tap the last path again to remove it. Tap the red pin to change the destination.',
+ map_routeQ:'Show the way you usually walk',map_routeHint:'Tap the dashed paths one after another, from the green circle to the red circle. Tap the last path again to undo it.',
  map_noPaths:'No paths yet.',map_undo:'Undo last',map_clear:'Clear route',map_done:'Done, this is my route',map_reach:'Reach the red pin to finish',
  map_changeStart:'Change start',map_changeDest:'Change destination',map_clearFirst:'Clear the route first to change the start.',map_editRoute:'Edit route',map_aboutQ:'How you found your way on this walk',map_nextWalk:'Next walk',map_toRating:'Go to rating',
  map_rateQ:'Rate this path from memory',map_rateHint:'Think of walking along the highlighted path in the direction of the arrow. Paths you already rated in an earlier walk are not asked again.',
@@ -417,7 +447,7 @@ const DEFAULT_UI={map_cantRoute:"I can't draw this route",map_cantRouteDone:'Cou
  map_zoomIn:'Zoom in',map_zoomOut:'Zoom out',map_zoomReset:'Reset view',map_lmQ:'Which landmarks helped you on this walk?',map_lmHint:'Tap the stars of the landmarks you used to find your way on this walk, in the order you passed them (up to {n}). Tap a star again to remove it.',map_lmNone:"I didn't use any landmark on this walk",map_lmNoneOn:'No landmark used on this walk',map_lmContinue:'Continue',map_lmNeed:'Tap at least one star, or say that you used no landmark.',map_lmMax:'You can choose up to {n} landmarks.',map_lmLegend:'Landmarks',map_lmUsed:'Landmarks used',map_lmChange:'Change landmarks',
  rc_recognise:'Do you recognise this place?',rc_yes:'Yes',rc_notsure:'Not sure',rc_no:'No',rc_answerAll:'Rate every item ({k}/{n})',
  lm_pick:'Tap up to {n} places on the map that help you know where you are.',lm_why:'Why is this a landmark for you?',lm_none:'No places chosen yet.',lm_remove:'Remove',lm_max:'You can choose up to {n} places.',lm_needWhy:'Tick at least one reason for each place.',mp_pick:'Tap a place on the map.',mp_pickN:'Tap up to {n} places on the map.',mp_place:'Place {n}'};
-const AR_UI={map_twoFingers:'استخدم إصبعين لتحريك الخريطة',map_navTouch:'كبّر وصغّر بزرَّي + و −. لتحريك الخريطة المكبّرة استخدم إصبعين (الإصبع الواحد يحرّك الصفحة).',map_navMouse:'كبّر وصغّر بزرَّي + و − (أو Ctrl مع عجلة الفأرة). عند التكبير اسحب الخريطة أو استخدم الأسهم لتحريكها.',map_panUp:'تحريك لأعلى',map_panDown:'تحريك لأسفل',map_panLeft:'تحريك لليسار',map_panRight:'تحريك لليمين',map_lockNext:'أكمل كل المسارات وتقييماتها للمتابعة',start:'ابدأ',next:'التالي',back:'السابق',submit:'إرسال',sending:'جارٍ الإرسال…',retry:'حاول مرة أخرى',required:'يرجى الإجابة عن هذا السؤال.',pickAtLeast:'اختر {n} على الأقل.',pickAtMost:'اختر {n} كحد أقصى.',answerAll:'يرجى الإجابة عن كل صف.',tooShort:'يرجى كتابة {n} أحرف على الأقل.',tooLong:'يرجى ألا يتجاوز {n} حرفًا.',invalidEmail:'أدخل بريدًا إلكترونيًا صحيحًا.',numRange:'أدخل رقمًا بين {min} و{max}.',numInt:'أدخل عددًا صحيحًا.',otherPlaceholder:'يرجى التحديد',choose:'اختر…',section:'القسم {n} من {total}',minutes:'حوالي {n} دقيقة',consentError:'يرجى تحديد المربع للمتابعة.',sliderHint:'اسحب المؤشر للإجابة',rankHint:'استخدم الأسهم لترتيب الخيارات.',rankKeep:'الإبقاء على هذا الترتيب',na:'لا ينطبق',thanksTitle:'شكرًا لك!',thanksText:'تم تسجيل إجاباتك.',screenOutTitle:'شكرًا لوقتك',screenOutText:'للأسف هذا الاستبيان غير متاح لك. نقدّر اهتمامك.',sendError:'تعذّر إرسال إجاباتك. تحقق من الاتصال وحاول مرة أخرى.',download:'تنزيل إجاباتي',copy:'نسخ',copied:'تم النسخ',previewBanner:'معاينة: لا يتم إرسال أي شيء.',testBanner:'وضع التجربة: لا توجد قاعدة بيانات متصلة، لذلك لا يتم حفظ الإجابات.',leave:'لديك إجابات غير محفوظة.',theme:'المظهر',
+const AR_UI={map_numLast:'يمكن إزالة آخر دائرة مرقمة فقط. استخدم «تراجع عن الأخير» للرجوع خطوة خطوة.',map_edTitle:'عدّل طريقك',map_edIntro:'غيّر فقط الجزء المختلف عن طريقك. اتبع الخطوات:',map_ed1:'١. أزل الجزء الذي لا تمشي فيه: اضغط «تراجع عن الأخير» أو المس آخر دائرة مرقمة على الخريطة.',map_ed2:'٢. أضف طريقك: المس المسارات المتقطعة واحدًا بعد الآخر حتى تصل إلى الدائرة الحمراء.',map_ed3:'٣. اضغط «تم» عندما يصبح الطريق هو الذي تمشيه.',map_edCut:'بقي الطريق حتى الدائرة {n}. المس الآن المسارات المتقطعة لإضافة طريقك.',map_viSug:'الطرق المقترحة',map_viHow:'كيف تريد الرسم؟',map_viPath:'مسارًا بعد مسار',map_viVia:'المس الأماكن على الطريق',map_viHint:'المس الأماكن التي تمرّ بها بالترتيب وانتهِ عند الدبوس الأحمر، وسنصل بينها بأقصر طريق. المس مكانًا على طريقك للرجوع إليه. ولاختيار كل مسار بنفسك انتقل إلى «مسارًا بعد مسار».',map_viNoStops:'لا توجد محطات بعد. المس مكانًا على الخريطة.',map_viHere:'أنت في هذا المكان بالفعل. المس مكانًا آخر.',map_viNone:'لا يوجد ممر يصل إلى ذلك المكان من هنا. جرّب مكانًا آخر.',map_viTapPlace:'في هذا الوضع المس الأماكن (الدوائر). ولاختيار المسارات واحدًا واحدًا انتقل إلى «مسارًا بعد مسار».',map_sgQ:'أي هذه الطرق هو الذي تسلكه عادةً؟',map_sgHint:'وجدنا عدة طرق معقولة بين البداية والوجهة. المس أحدها لرؤيته على الخريطة ثم أكّده. وإن لم يكن أيٌّ منها صحيحًا فعدّل أحدها أو ارسم طريقك بنفسك.',map_sgMetric:'الأقصر',map_sgMetricD:'أقل مسافة مشي',map_sgAngular:'الأكثر استقامة',map_sgAngularD:'الأكثر سلاسة وأقل تغييرًا في الاتجاه',map_sgTurns:'أقل عدد من المنعطفات',map_sgTurnsD:'أقل تغيير في الاتجاه وأسهل في التذكر',map_sgMulti:'الأفضل من أكثر من ناحية',map_sgAlt:'بديل',map_sgAltD:'طريق مختلف بعدد معتدل من المسارات',map_sgPaths1:'مسار واحد',map_sgPathsN:'{n} مسارات',map_sgTurns0:'بلا منعطفات',map_sgTurns1:'منعطف واحد',map_sgTurnsN:'{n} منعطفات',map_sgRoute:'الطريق المقترح {x}',map_sgYes:'نعم، هذا هو طريقي',map_sgEdit:'تعديل هذا الطريق',map_sgDraw:'لا شيء منها: سأرسم طريقي',map_sgNone:'المس أحد الطرق أعلاه للمتابعة.',map_sgLoaded:'تم تحميل الطريق {x}. لتغييره المس آخر مسار فيه لإزالته واختر طريقًا آخر، أو اضغط تم.',map_sgAgain:'عرض الطرق المقترحة',map_sgOnMap:'الطرق المقترحة ظاهرة على الخريطة، ويمكنك لمس طريق على الخريطة لاختياره.',map_twoFingers:'استخدم إصبعين لتحريك الخريطة',map_navTouch:'كبّر وصغّر بزرَّي + و −. لتحريك الخريطة المكبّرة استخدم إصبعين (الإصبع الواحد يحرّك الصفحة).',map_navMouse:'كبّر وصغّر بزرَّي + و − (أو Ctrl مع عجلة الفأرة). عند التكبير اسحب الخريطة أو استخدم الأسهم لتحريكها.',map_panUp:'تحريك لأعلى',map_panDown:'تحريك لأسفل',map_panLeft:'تحريك لليسار',map_panRight:'تحريك لليمين',map_lockNext:'أكمل كل المسارات وتقييماتها للمتابعة',start:'ابدأ',next:'التالي',back:'السابق',submit:'إرسال',sending:'جارٍ الإرسال…',retry:'حاول مرة أخرى',required:'يرجى الإجابة عن هذا السؤال.',pickAtLeast:'اختر {n} على الأقل.',pickAtMost:'اختر {n} كحد أقصى.',answerAll:'يرجى الإجابة عن كل صف.',tooShort:'يرجى كتابة {n} أحرف على الأقل.',tooLong:'يرجى ألا يتجاوز {n} حرفًا.',invalidEmail:'أدخل بريدًا إلكترونيًا صحيحًا.',numRange:'أدخل رقمًا بين {min} و{max}.',numInt:'أدخل عددًا صحيحًا.',otherPlaceholder:'يرجى التحديد',choose:'اختر…',section:'القسم {n} من {total}',minutes:'حوالي {n} دقيقة',consentError:'يرجى تحديد المربع للمتابعة.',sliderHint:'اسحب المؤشر للإجابة',rankHint:'استخدم الأسهم لترتيب الخيارات.',rankKeep:'الإبقاء على هذا الترتيب',na:'لا ينطبق',thanksTitle:'شكرًا لك!',thanksText:'تم تسجيل إجاباتك.',screenOutTitle:'شكرًا لوقتك',screenOutText:'للأسف هذا الاستبيان غير متاح لك. نقدّر اهتمامك.',sendError:'تعذّر إرسال إجاباتك. تحقق من الاتصال وحاول مرة أخرى.',download:'تنزيل إجاباتي',copy:'نسخ',copied:'تم النسخ',previewBanner:'معاينة: لا يتم إرسال أي شيء.',testBanner:'وضع التجربة: لا توجد قاعدة بيانات متصلة، لذلك لا يتم حفظ الإجابات.',leave:'لديك إجابات غير محفوظة.',theme:'المظهر',
  map_missing:'لم تتم إضافة خريطة الحرم الجامعي بعد.',map_unfinished:'يرجى إنهاء مهمة الخريطة قبل المتابعة.',map_skip:'لا أمشي في الحرم الجامعي في هذا الوقت',map_pickStart:'المس أحد الأماكن المسماة على الخريطة.',map_destQ:'إلى أين تتجه؟',map_destHint:'المس المكان الذي تمشي إليه. المس الدبوس الأخضر مرة أخرى لتغيير البداية.',map_routeQ:'أرِنا الطريق الذي تسلكه عادةً',map_routeHint:'ابدأ من الدبوس الأخضر وانقر على المسارات واحدًا تلو الآخر. لا يمكن اختيار إلا المسارات المتصلة بنهاية مسارك، وتظهر منقطة. انقر على آخر مسار مرة أخرى لإزالته. انقر على الدبوس الأحمر لتغيير الوجهة.',map_noPaths:'لا توجد مسارات بعد.',map_undo:'تراجع عن الأخير',map_clear:'مسح المسار',map_done:'تم، هذا هو مساري',map_reach:'صِل إلى الدبوس الأحمر للإنهاء',map_changeStart:'تغيير نقطة البداية',map_changeDest:'تغيير الوجهة',map_clearFirst:'امسح المسار أولًا لتغيير نقطة البداية.',map_editRoute:'تعديل المسار',map_aboutQ:'كيف وجدت طريقك في هذه المشية',map_nextWalk:'المشية التالية',map_toRating:'الانتقال إلى التقييم',map_rateQ:'قيّم هذا المسار من الذاكرة',map_rateHint:'تخيّل أنك تمشي على المسار المميز في اتجاه السهم. المسارات التي قيّمتها في مشية سابقة لا تُطرح مرة أخرى.',map_same:'مثل المسار السابق',map_prev:'السابق',map_nextPath:'المسار التالي',map_finish:'إنهاء',map_answerAll:'أجب عن جميع البنود ({k}/{n}) للمتابعة',map_doneTitle:'يومك في الحرم الجامعي',map_again:'إعادة مهمة الخريطة',map_reset:'إعادة ضبط المسار والنقاط',map_finishedInfo:'شكرًا لك. تم حفظ مساراتك وتقييماتها. اضغط التالي لمتابعة الاستبيان.',map_walkOf:'المشية {n} من {total}',map_pathOf:'المسار {n} من {total}',map_startPin:'البداية',map_destPin:'الوجهة',map_yourRoute:'مسارك',map_tappable:'مسارات يمكنك اختيارها',map_samePlace:'اختر مكانًا مختلفًا عن نقطة البداية.',map_tapAlong:'تبدأ عدة مسارات من هنا. المس المسار الذي تسلكه بعيدًا قليلًا عن النقطة.',map_deadEnd:'هذا المسار ينتهي هنا على الخريطة ولا يتصل بمسار آخر. المسه مرة أخرى لإزالته، ثم اختر طريقًا آخر.',map_needAnswers:'يرجى الإجابة عن الأسئلة المميزة.',map_reached:'مسارك وصل بالفعل إلى الوجهة. اضغط تم أو تراجع.',map_tapNext:'المس مسارًا متصلًا بنهاية مسارك (المنقط).',map_noWalk:'لا توجد مشية في هذا الوقت',map_prevWalk:'العودة إلى المشية السابقة',map_editWalk:'تعديل',map_addWalk:'إضافة هذه المشية',map_startNot:'لم تُحدَّد نقطة البداية',map_destNot:'لم تُحدَّد الوجهة',map_junction:'تقاطع',map_paths:'مسارات',map_ratedN:'تم تقييم {n} مسارًا مختلفًا.',map_zoomIn:'تكبير',map_zoomOut:'تصغير',map_zoomReset:'إعادة الضبط',map_lmQ:'ما المعالم التي ساعدتك في هذه المشية؟',map_lmHint:'المس نجوم المعالم التي استخدمتها لتجد طريقك في هذه المشية، بترتيب مرورك بها (حتى {n}). المس النجمة مرة أخرى لإزالتها.',map_lmNone:'لم أستخدم أي معلم في هذه المشية',map_lmNoneOn:'لم يُستخدم أي معلم في هذه المشية',map_lmContinue:'متابعة',map_lmNeed:'المس نجمة واحدة على الأقل، أو اختر أنك لم تستخدم أي معلم.',map_lmMax:'يمكنك اختيار حتى {n} معالم.',map_lmLegend:'المعالم',map_lmUsed:'المعالم المستخدمة',map_lmChange:'تغيير المعالم',
  rc_recognise:'هل تتعرف على هذا المكان؟',rc_yes:'نعم',rc_notsure:'لست متأكدًا',rc_no:'لا',rc_answerAll:'قيّم كل البنود ({k}/{n})',
  lm_pick:'المس حتى {n} أماكن على الخريطة تساعدك على معرفة موقعك.',lm_why:'لماذا يُعدّ هذا المكان معلمًا بالنسبة لك؟',lm_none:'لم تُختر أماكن بعد.',lm_remove:'إزالة',lm_max:'يمكنك اختيار حتى {n} أماكن.',lm_needWhy:'اختر سببًا واحدًا على الأقل لكل مكان.',mp_pick:'المس مكانًا على الخريطة.',mp_pickN:'المس حتى {n} أماكن على الخريطة.',mp_place:'مكان {n}'};
@@ -694,7 +724,8 @@ function mapViewport(svg,T){
   function show(x0,y0,x1,y1){const A=vb0[3]/vb0[2];let w=Math.max(x1-x0,(y1-y0)/A)*3;w=Math.min(vb0[2],Math.max(w,vb0[2]/4));const hh=w*A;glide([(x0+x1)/2-w/2,(y0+y1)/2-hh/2,w,hh]);}
   if(window.ResizeObserver)new ResizeObserver(()=>refit()).observe(svg);else addEventListener('resize',refit);
   apply();
-  return{wrap,zoom,reset,focus,ensure,fit,show,moved:()=>Date.now()-movedAt<350,note:h('p',{class:'mnav',text:matchMedia('(pointer:coarse)').matches?T.map_navTouch:T.map_navMouse})};}
+  function fitIn(x0,y0,x1,y1){const A=vb0[3]/vb0[2];let w=Math.max(x1-x0,(y1-y0)/A)*1.2;w=Math.min(vb0[2],Math.max(w,vb0[2]/10));const hh=w*A;glide([(x0+x1)/2-w/2,(y0+y1)/2-hh/2,w,hh]);}
+  return{wrap,zoom,reset,focus,ensure,fit,fitIn,show,moved:()=>Date.now()-movedAt<350,note:h('p',{class:'mnav',text:matchMedia('(pointer:coarse)').matches?T.map_navTouch:T.map_navMouse})};}
 
 /* ---------- map task ---------- */
 function makeMapTask(q,store,changed){
@@ -721,7 +752,7 @@ function makeMapTask(q,store,changed){
   const fresh=()=>({phase:'origin',t:0,trips:periods.map(p=>({key:p.key,label:p.label,prompt:p.prompt,skipped:false,done:false,origin:null,dest:null,path:[],landmarks:[],lmNone:false,lmUnknown:false,unable:false,lmScores:{},details:{}})),r:0,ratings:{},msg:''});
   let M=fresh();
   {const sv=store[q.name];if(sv&&Array.isArray(sv.trips)&&sv.trips.length===periods.length){try{
-    sv.trips.forEach((t,i)=>{const tr=M.trips[i];tr.skipped=!!t.skipped;tr.origin=t.origin?t.origin.id:null;tr.dest=t.destination?t.destination.id:null;tr.path=(t.segments||[]).map(x=>({id:x.id,from:x.from,to:x.to}));tr.details=Object.assign({},t.details||{});
+    sv.trips.forEach((t,i)=>{const tr=M.trips[i];tr.skipped=!!t.skipped;tr.origin=t.origin?t.origin.id:null;tr.dest=t.destination?t.destination.id:null;tr.path=(t.segments||[]).map(x=>({id:x.id,from:x.from,to:x.to}));tr.details=Object.assign({},t.details||{});tr.manual=tr.path.length>0;
       tr.landmarks=(t.landmarks||[]).map(x=>x.id).filter(id=>LMK[id]);tr.lmNone=!!t.landmarks_none;tr.lmUnknown=!!t.landmarks_unidentified;tr.unable=!!t.route_unable;tr.lmScores={};(t.landmarks||[]).forEach(x=>{if(x.distinctiveness!=null)tr.lmScores[x.id]=x.distinctiveness;});});
     (sv.ratings||[]).forEach(r=>{M.ratings[r.segment]=Object.assign({},r.scores);});
     if(sv.complete){M.phase='done';M.t=periods.length-1;M.trips.forEach(t=>{t.done=true;});}
@@ -734,7 +765,7 @@ function makeMapTask(q,store,changed){
   const trip=()=>M.trips[M.t];
   let focusTo=null;
   /* careful scrolling: keep what was just answered in view, never land mid-way. Desktop: only when the target is out of view. */function jump(el,block){if(!el)return;const phone=matchMedia('(max-width:900px)').matches;if(el===VP.wrap)el=panel;if(phone&&el===panel&&M.phase==='details')el=panel.querySelector('.mt-body')||panel;requestAnimationFrame(()=>{const TOP=76,BOT=innerHeight-104;const anchor=el===panel?(panel.querySelector('.eyebrow')||panel):el;const r=anchor.getBoundingClientRect(),re=el.getBoundingClientRect();const visible=el===panel?(r.top>=TOP&&r.top<BOT-120):(re.top>=TOP&&re.bottom<=BOT);if(visible&&(!phone||block==='nearest'||el===panel))return;const dy=(el===panel||(phone&&block!=='nearest'))?r.top-TOP:(re.top<TOP?re.top-TOP:Math.min(re.bottom-BOT,re.top-TOP));if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});}
-  function resetTrip(tr){tr.origin=null;tr.dest=null;tr.path=[];M.phase='origin';M.msg='';}
+  function resetTrip(tr){tr.editing=false;tr.origin=null;tr.dest=null;tr.path=[];M.phase='origin';M.msg='';}
   function pinBtn(key,fb,label,fn){const mw=document.querySelector('.mapwrap'),col=((mw&&getComputedStyle(mw).getPropertyValue('--m-'+key))||'').trim()||fb;return h('button',{type:'button',class:'btn',on:{click:fn}},h('span',{'aria-hidden':'true',style:{display:'inline-block',flex:'none',width:'12px',height:'12px',borderRadius:'50%',background:col,marginInlineEnd:'8px',verticalAlign:'-1px'}}),label);}
   const pNode=id=>id&&PLACE[id]?PLACE[id].node:null;
   const endNode=tr=>tr.path.length?tr.path[tr.path.length-1].to:pNode(tr.origin);
@@ -748,13 +779,120 @@ function makeMapTask(q,store,changed){
   function value(){const us=uniqueSegs();const v0={trips:M.trips.map(t=>({period:t.key,period_label:t.label,skipped:t.skipped,origin:t.origin?{id:t.origin,name:PLACE[t.origin].name}:null,destination:t.dest?{id:t.dest,name:PLACE[t.dest].name}:null,segments:t.path.map(p=>({id:p.id,from:p.from,to:p.to})),
       ...(askLm?{landmarks:t.skipped?[]:t.landmarks.map((id,i)=>Object.assign({id,name:LMK[id]?LMK[id].name:'',order:i+1},lmNear(t,id),(lmRate&&t.lmScores&&t.lmScores[id]!==undefined)?{distinctiveness:t.lmScores[id]}:{})),landmarks_none:!t.skipped&&!!t.lmNone,landmarks_unidentified:!t.skipped&&!!t.lmUnknown}:{}),route_unable:!t.skipped&&!!t.unable,details:Object.assign({},t.details)})),
     ratings:us.filter(u=>Object.keys(M.ratings[u.id]||{}).length).map(u=>({segment:u.id,from:u.from,to:u.to,first_trip:periods[u.trip].key,scores:Object.assign({},M.ratings[u.id])})),complete:M.phase==='done'};if(M.phase!=='done')v0.state={phase:M.phase,t:M.t,r:M.r,done:M.trips.map(t=>!!t.done)};return v0;}
+  /* ---------- suggested routes: shortest, straightest (least angular change), fewest turns ----------
+     They only pre-fill the same route that the visitor could tap by hand, so the stored answer is unchanged. */
+  const SUG_COL=['#0072B2','#E69F00','#CC79A7','#6A3D9A','#00A6A6'],SUG_MODES=[['metric','map_sgMetric','map_sgMetricD'],['angular','map_sgAngular','map_sgAngularD'],['turns','map_sgTurns','map_sgTurnsD'],['alt','map_sgAlt','map_sgAltD']],SUG_MAX=5,SUG_MIN=4;
+  const SG_ADJ={};MAP.segments.forEach(s=>{if(s.a===s.b)return;(SG_ADJ[s.a]=SG_ADJ[s.a]||[]).push(s);(SG_ADJ[s.b]=SG_ADJ[s.b]||[]).push(s);});
+  const MPU=+MAP.metersPerUnit||0,TURN_DEG=35,LOOK=MPU>0?8/MPU:10;
+  const plen=P=>{let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return L;};
+  const segM=s=>MPU>0?plen(s.pts)*MPU:(+s.len_m||plen(s.pts));
+  const hdgStart=P=>{for(let i=1;i<P.length;i++){const dx=P[i][0]-P[0][0],dy=P[i][1]-P[0][1];if(Math.hypot(dx,dy)>=LOOK||i===P.length-1)return Math.atan2(dy,dx);}return 0;};
+  const dAng=(a,b)=>{let d=Math.abs(a-b)%(2*Math.PI);if(d>Math.PI)d=2*Math.PI-d;return d*180/Math.PI;};
+  const SG_ST=new Map();
+  function sgState(s,from){const to=s.a===from?s.b:s.a,k=s.id+'|'+to;let o=SG_ST.get(k);if(!o){const P=MapLib.orient(s,from);o={k,s,from,to,h0:hdgStart(P),h1:hdgStart(P.slice().reverse())+Math.PI,len:segM(s)};SG_ST.set(k,o);}return o;}
+  function sgSearch(src,dst,mode,pen){
+    const cost=(p,o)=>{const a=p?dAng(p.h1,o.h0):0;return mode==='alt'?o.len*(1+(pen[o.s.id]||0)):mode==='metric'?o.len:mode==='angular'?a+0.002*o.len:(a>TURN_DEG?1:0)+o.len*1e-4;};
+    const best=new Map(),prev=new Map(),pq=[];
+    const add=(o,c,p)=>{if(c<(best.has(o.k)?best.get(o.k):Infinity)-1e-12){best.set(o.k,c);prev.set(o.k,p);pq.push([c,o]);}};
+    (SG_ADJ[src]||[]).forEach(s=>{const o=sgState(s,src);add(o,cost(null,o),null);});
+    let goal=null,gc=Infinity;
+    while(pq.length){let bi=0;for(let i=1;i<pq.length;i++)if(pq[i][0]<pq[bi][0])bi=i;const[c,o]=pq.splice(bi,1)[0];
+      if(c>best.get(o.k)+1e-12)continue;if(c>=gc)break;
+      if(o.to===dst){gc=c;goal=o;continue;}
+      (SG_ADJ[o.to]||[]).forEach(s=>{if(s.id===o.s.id)return;const n=sgState(s,o.to);add(n,c+cost(o,n),o);});}
+    if(!goal)return null;const out=[];for(let o=goal;o;o=prev.get(o.k))out.unshift({id:o.s.id,from:o.from,to:o.to});return out;}
+  function sgStats(path){let m=0,t=0,p=null;path.forEach(x=>{const o=sgState(SEGBY[x.id],x.from);m+=o.len;if(p&&dAng(p.h1,o.h0)>TURN_DEG)t++;p=o;});return{m:Math.round(m),turns:t};}
+  /* the suggestions for the walk's start and destination; reset whenever either changes */
+  function sgOptions(tr){const key=(tr.origin||'')+'>'+(tr.dest||'');
+    if(tr.sgKey!==key){tr.sgKey=key;tr.editing=false;tr.manual=tr.path.length>0;tr.pickAgain=false;tr.sel=-1;tr.sgOpts=null;tr.sgFit=false;}
+    if(tr.sgOpts)return tr.sgOpts;const src=pNode(tr.origin),dst=pNode(tr.dest),out=[];
+    if(src&&dst&&src!==dst)try{SUG_MODES.slice(0,3).forEach(([mode])=>{const p=sgSearch(src,dst,mode);if(!p||!p.length)return;const sig=p.map(x=>x.id).join('>');const ex=out.find(o=>o.sig===sig);if(ex)ex.modes.push(mode);else out.push(Object.assign({sig,path:p,modes:[mode]},sgStats(p)));});}catch(e){out.length=0;}
+    /* sensible routes only: a route other than the shortest must not be much longer than it, must stay near the straight line between the two places,
+       and must not wander far to the side of it */
+    const A=nodeXY(src),B=nodeXY(dst),eu=(A&&B)?Math.hypot(A[0]-B[0],A[1]-B[1])*(MPU||1):0,shM=out.length?out[0].m:0;
+    const corridor=(path,wM)=>{if(!A||!B)return true;const w=wM/(MPU||1);return path.every(p=>SEGBY[p.id].pts.every(q=>segDist([A,B],q[0],q[1])<=w));};
+    const sane=(o,tight)=>{if(o.m<=shM+0.5)return true;const lim=tight?Math.min(Math.max(shM*1.15,eu*1.3),shM*1.35):Math.min(Math.max(shM*1.3,eu*1.45),shM*1.5);
+      return o.m<=lim&&corridor(o.path,Math.max(tight?45:70,eu*(tight?0.4:0.6)));};
+    for(let k=out.length-1;k>0;k--)if(!sane(out[k],true))out.splice(k,1);
+    /* more ways: further routes that avoid what the others use, with a moderate number of paths, so there are at least 4 to choose from */
+    try{if(src&&dst&&src!==dst&&out.length){const base=out.find(o=>o.modes.includes('metric'))||out[0];const pen={};out.forEach(o=>o.path.forEach(p=>{pen[p.id]=(pen[p.id]||0)+1;}));
+      const share=(p)=>{const L=p.reduce((a,x)=>a+sgState(SEGBY[x.id],x.from).len,0)||1;return Math.max(...out.map(o=>{const set=new Set(o.path.map(x=>x.id));return p.reduce((a,x)=>a+(set.has(x.id)?sgState(SEGBY[x.id],x.from).len:0),0)/L;}));};
+      [[true,1.8,0.8],[false,2.2,0.9]].forEach(([tight,capN,maxShare])=>{for(let k=0;k<14&&out.length<SUG_MAX&&(out.length<SUG_MIN||tight);k++){
+        const p=sgSearch(src,dst,'alt',pen);if(!p||!p.length)break;p.forEach(x=>{pen[x.id]=(pen[x.id]||0)+1.5;});
+        const sig=p.map(x=>x.id).join('>');if(out.some(o=>o.sig===sig))continue;const st=sgStats(p);
+        const cand=Object.assign({sig,path:p,modes:['alt']},st);if(!sane(cand,tight)||p.length>base.path.length*capN||share(p)>maxShare)continue;out.push(cand);}});}}catch(e){}
+    out.forEach((o,i)=>{o.col=SUG_COL[i];o.letter='ABCDE'[i];});return tr.sgOpts=out;}
+  const inChooser=tr=>M.phase==='route'&&!!tr.origin&&!!tr.dest&&sgOptions(tr).length>0&&(!!tr.pickAgain||(!tr.path.length&&!tr.manual));
+  let sgHover=-1;
+  const gSug=MapLib.sv('g',{class:'sugg'},H.gNum.parentNode);H.gNum.parentNode.insertBefore(gSug,H.gNum);
+  function offPts(P,off){if(!off)return P;return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return[p[0]-dy/L*off,p[1]+dx/L*off];});}
+  /* the options as coloured lines on the map; where two options share a path the lines run side by side */
+  /* the path being rated: a wide glowing line on top, so it can never be missed, whatever the line widths of the map style are */
+  function curHi(){if(M.phase!=='rate')return;const cur=walkSegs(M.t)[M.r];if(!cur||!SEGBY[cur.id])return;const pts=MapLib.orient(SEGBY[cur.id],cur.from),d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'),sw=Math.max(+H.params.segW||5,3);
+    const line=(stroke,w,op)=>MapLib.sv('path',{d,fill:'none',stroke,opacity:op||1,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},gSug);
+    line('#FFB000',sw*2.3,0.4);line('#FFFFFF',sw*1.35);line('#D9480F',sw*0.85);
+    /* small arrow on top of the line, pointing the way the path is walked */
+    const m=MapLib.ptAt(pts,.5),a=m.ang,k=sw*0.95,c=Math.cos(a),s=Math.sin(a),P=(x,y)=>(m.x+x*c-y*s).toFixed(2)+' '+(m.y+x*s+y*c).toFixed(2);
+    MapLib.sv('path',{d:'M'+P(k*1.1,0)+'L'+P(-k*0.7,-k*0.85)+'L'+P(-k*0.3,0)+'L'+P(-k*0.7,k*0.85)+'Z',fill:'#FFFFFF',stroke:'#17221E','stroke-width':Math.max(0.5,sw*0.14),'stroke-linejoin':'round'},gSug);}
+    function drawSug(){gSug.innerHTML='';curHi();const tr=trip();const guide=!inChooser(tr);if(guide&&!(viaOn(tr)&&sgOptions(tr).length))return;const opts=sgOptions(tr);
+    const act=guide?-1:sgHover>=0?sgHover:tr.sel;const w=Math.max(1.6,(+H.params.segW||5)*0.55),sp=w*1.05;
+    const users={};opts.forEach((o,i)=>o.path.forEach(p=>{(users[p.id]=users[p.id]||[]).push(i);}));
+    /* one continuous line per option: where it shares a path it is shifted sideways, and the line stays joined at every junction */
+    const lines=opts.map((o,i)=>{const pts=[];o.path.forEach(p=>{const s=SEGBY[p.id],u=users[p.id],off=(u.indexOf(i)-(u.length-1)/2)*sp;let P=offPts(s.pts,off);if(s.a!==p.from)P=P.slice().reverse();P.forEach(q=>pts.push(q));});return pts;});
+    const order=opts.map((_,i)=>i).filter(i=>i!==act).concat(act>=0&&opts[act]?[act]:[]);
+    order.forEach(i=>{MapLib.sv('path',{d:'M'+lines[i].map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'),fill:'none',stroke:opts[i].col,'stroke-width':i===act?w*1.5:w,'stroke-linecap':'round','stroke-linejoin':'round',opacity:guide?0.5:act>=0&&i!==act?0.35:0.95},gSug);});
+    /* letters sit on their own route, spread apart so none covers another */
+    const r=Math.max(3.2,(+H.params.poiR||8)*0.85),placed=[];
+    order.forEach(i=>{let f=(opts.indexOf(opts[i])+1)/(opts.length+1),pos=null;for(let k=0;k<14;k++){const q=MapLib.ptAt(lines[i],Math.min(0.94,Math.max(0.06,f)));if(placed.every(z=>Math.hypot(z.x-q.x,z.y-q.y)>=r*2.3)){pos=q;break;}pos=pos||q;f+=(k%2?-1:1)*0.05*(k+1);}
+      placed.push(pos);const g=MapLib.sv('g',{opacity:act>=0&&i!==act?0.5:1},gSug);
+      MapLib.sv('circle',{cx:pos.x,cy:pos.y,r:i===act?r*1.15:r,fill:opts[i].col,stroke:'#fff','stroke-width':Math.max(0.6,r*0.18)},g);MapLib.sv('text',{x:pos.x,y:pos.y+r*0.38,'text-anchor':'middle',fill:'#fff','font-size':r*1.15,'font-weight':700,'font-family':'ui-monospace,Menlo,monospace'},g,opts[i].letter);});
+    if(!guide&&!tr.sgFit){tr.sgFit=true;const xs=[],ys=[];opts.forEach(o=>o.path.forEach(p=>SEGBY[p.id].pts.forEach(q=>{xs.push(q[0]);ys.push(q[1]);})));if(xs.length)VP.fitIn(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys));}}
+  function sgPick(i){const tr=trip();tr.sel=tr.sel===i?-1:i;sgHover=-1;M.msg='';render();
+    /* zoom the map to the chosen route (or to all suggestions when none is chosen) */
+    const opts=sgOptions(tr),use=tr.sel>=0&&opts[tr.sel]?[opts[tr.sel]]:opts,xs=[],ys=[];use.forEach(o=>o.path.forEach(p=>SEGBY[p.id].pts.forEach(q=>{xs.push(q[0]);ys.push(q[1]);})));if(xs.length)VP.fitIn(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys));}
+  function sgApply(finish){const tr=trip(),o=sgOptions(tr)[tr.sel];if(!o)return;tr.path=o.path.map(p=>({id:p.id,from:p.from,to:p.to}));tr.manual=true;tr.pickAgain=false;sgHover=-1;
+    tr.how='path';tr.editing=!finish;if(finish){M.msg='';render();follow(tr);afterRoute();return;}
+    M.msg='';focusTo='map';render();follow(tr);}
+  function sgDraw(){const tr=trip();tr.how='path';tr.manual=true;tr.pickAgain=false;sgHover=-1;M.msg='';focusTo='map';render();}
+  function sgPanel(tr){const opts=sgOptions(tr),sel=tr.sel>=0?opts[tr.sel]:null;
+    const nameOf=o=>o.modes.map(m=>T[SUG_MODES.find(x=>x[0]===m)[1]]).join(' · ');
+    const meta=o=>[o.m+' m',o.path.length===1?T.map_sgPaths1:fmt(T.map_sgPathsN,{n:o.path.length}),o.turns===0?T.map_sgTurns0:o.turns===1?T.map_sgTurns1:fmt(T.map_sgTurnsN,{n:o.turns})].join(' · ');
+    return[howBar(tr),h('div',{class:'sgcards',role:'group','aria-label':T.map_sgQ},opts.map((o,i)=>{const on=tr.sel===i,desc=o.modes.length>1?T.map_sgMulti:T[SUG_MODES.find(x=>x[0]===o.modes[0])[2]];
+      return h('div',{class:'sgitem'+(on?' on':''),style:{'--sg':o.col}},
+        h('button',{type:'button',class:'sgcard','aria-pressed':String(on),on:{click:()=>sgPick(i),mouseenter:()=>{sgHover=i;drawSug();},mouseleave:()=>{sgHover=-1;drawSug();},focus:()=>{sgHover=i;drawSug();},blur:()=>{sgHover=-1;drawSug();}}},
+          h('span',{class:'sgl','aria-hidden':'true',text:o.letter}),h('span',{class:'sgt',text:fmt(T.map_sgRoute,{x:o.letter})}),h('span',{class:'sgm',text:meta(o)})),
+        on?h('div',{class:'sgact'},h('div',{class:'row grid2'},h('button',{type:'button',class:'btn primary',text:T.map_sgYes,on:{click:()=>sgApply(true)}}),h('button',{type:'button',class:'btn',text:T.map_sgEdit,on:{click:()=>sgApply(false)}}))):null);})),
+      h('button',{type:'button',class:'btn sgown',text:T.map_sgDraw,on:{click:sgDraw}}),
+      h('div',{class:'row grid3'},pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{resetTrip(tr);render();}),pinBtn('dest','#C2253B',T.map_changeDest,()=>{tr.dest=null;tr.path=[];tr.stops=[];M.phase='dest';M.msg='';render();}),
+        h('button',{type:'button',class:'btn',text:T.map_reset,on:{click:()=>{resetTrip(tr);render();}}}))];}
+  /* ---------- draw by places: tap the places you pass, the shortest way joins them ---------- */
+  const howOf=tr=>'path';   /* drawing by places was withdrawn: only path by path remains */
+  const viaOn=tr=>M.phase==='route'&&!inChooser(tr)&&howOf(tr)==='via';
+  function stopsOf(tr){tr.stops=(tr.stops||[]).filter(s=>s.len<=tr.path.length&&s.len>0);return tr.stops;}
+  function viaTap(id){const tr=trip();const n=pNode(id);if(!n)return;const e=endNode(tr);tr.how='via';
+    if(n===e){M.msg=T.map_viHere;render();return;}
+    let cut=n===pNode(tr.origin)?0:-1;tr.path.forEach((p,k)=>{if(p.to===n)cut=k+1;});
+    if(cut>=0){tr.path.length=cut;stopsOf(tr);M.msg='';tr.manual=true;render();follow(tr);return;}
+    if(e===pNode(tr.dest)){M.msg=T.map_reached;render();return;}
+    const used={};tr.path.forEach(p=>{used[p.id]=Infinity;});
+    const p=sgSearch(e,n,'alt',used);if(!p||!p.length){M.msg=T.map_viNone;render();return;}
+    p.forEach(x=>tr.path.push({id:x.id,from:x.from,to:x.to}));stopsOf(tr).push({len:tr.path.length,name:nm(id)||T.map_junction,m:sgStats(p).m});tr.manual=true;M.msg='';
+    if(endNode(tr)===pNode(tr.dest))focusTo=()=>panel.querySelector('.row .btn.primary');render();follow(tr);}
+  /* tapping the last numbered circle removes that path (like tapping the path itself) */
+  function numTap(i){const tr=trip();if(M.phase!=='route'||inChooser(tr))return;if(i===tr.path.length-1){tr.path.pop();tr.manual=true;M.msg='';render();}else{M.msg=T.map_numLast;render();}}
+  function viaUndo(){const tr=trip(),st=stopsOf(tr);if(st.length&&tr.path.length>st[st.length-1].len)tr.path.length=st[st.length-1].len;else{st.pop();tr.path.length=st.length?st[st.length-1].len:0;}tr.manual=true;M.msg='';render();}
+  function howBar(tr){const cur=inChooser(tr)?'sug':howOf(tr);
+    const tabs=[...(sgOptions(tr).length?[['sug',T.map_viSug]]:[]),['path',T.map_viPath]];
+    return h('div',{class:'how',role:'group','aria-label':T.map_viHow},tabs.map(([k,t])=>h('button',{type:'button','aria-pressed':String(cur===k),text:t,on:{click:()=>{if(cur===k)return;sgHover=-1;M.msg='';
+      if(k==='sug'){tr.editing=false;tr.pickAgain=true;tr.sel=-1;tr.sgFit=false;}else{tr.how=k;tr.manual=true;tr.pickAgain=false;}render();}}})));}
+  function viaChips(tr){const st=stopsOf(tr);return h('div',{class:'chiplist'},st.length?st.map((s,i)=>h('span',{class:'chip',text:(i+1)+' · '+s.name+' · '+s.m+' m'})):h('span',{class:'hint',text:T.map_viNoStops}));}
   /* interactions */
   Object.entries(H.segG).forEach(([id,g])=>g.addEventListener('click',()=>{if(VP.moved())return;tapSeg(id);}));
   Object.entries(H.lmG||{}).forEach(([id,g])=>g.addEventListener('click',()=>{if(VP.moved()||M.phase!=='landmarks')return;tapLm(id);}));
   function tapLm(id){const tr=trip();const i=tr.landmarks.indexOf(id);
     if(i>=0)tr.landmarks.splice(i,1);else{if(tr.landmarks.length>=maxLm){M.msg=fmt(T.map_lmMax,{n:maxLm});render();return;}tr.landmarks.push(id);tr.lmNone=false;tr.lmUnknown=false;tr.lmScores=tr.lmScores||{};if(lmRate&&tr.lmScores[id]===undefined){const pv=M.trips.find(x=>x!==tr&&x.lmScores&&x.lmScores[id]!==undefined);if(pv)tr.lmScores[id]=pv.lmScores[id];}if(tr.landmarks.length>=maxLm)focusTo=()=>panel.querySelector('.row .btn.primary');}M.msg='';render();}
   function lmWrap(id,chip){if(!lmRate)return chip;const tr=trip();tr.lmScores=tr.lmScores||{};return h('div',{class:'lmrate'},chip,h('div',{class:'item'},h('div',{class:'q-t'},document.createTextNode(T.map_lmRateQ||'How distinctive is this landmark (easy to tell apart from its surroundings)?')),scaleRow([1,2,3,4,5],DIST5,tr.lmScores[id],v=>{tr.lmScores[id]=v;push();render();})));}function toDetails(){if(!detQs.length){afterWalk();return;}focusTo='panel';M.phase='details';detCards=null;M.msg='';render();}
-  function afterRoute(){focusTo='map';if(askLm){M.phase='landmarks';M.msg='';render();return;}toDetails();}
+  function afterRoute(){trip().editing=false;focusTo='map';if(askLm){M.phase='landmarks';M.msg='';render();return;}toDetails();}
   Object.entries(H.poiG).forEach(([id,g])=>{if(g.classList.contains('poi'))g.addEventListener('click',()=>{if(VP.moved())return;tapPoi(id);});});
   /* route phase: a tap goes to the nearest path that can be added next, even when a place circle,
      a junction dot or an overlapping path lies on top of it */
@@ -762,6 +900,9 @@ function makeMapTask(q,store,changed){
     let t=L?((x-a[0])*dx+(y-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));const d=Math.hypot(a[0]+t*dx-x,a[1]+t*dy-y);if(d<best)best=d;}return best;};
   svg.addEventListener('click',e=>{if(M.phase!=='route'||VP.moved())return;const tr=trip();const m=svg.getScreenCTM();if(!m)return;
     const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(m.inverse());const px=1/(Math.hypot(m.a,m.b)||1);
+    if(viaOn(tr))return;
+    if(e.target&&e.target.closest&&e.target.closest('.num'))return;
+    if(inChooser(tr)){if(e.target&&e.target.closest&&e.target.closest('.poi'))return;const tol=Math.max((+H.params.hitW||34)/2,24*px);let hit=null;sgOptions(tr).forEach((o,i)=>o.path.forEach(q=>{const d=segDist(SEGBY[q.id].pts,p.x,p.y);if(d<=tol&&(!hit||d<hit.d-1e-6||(Math.abs(d-hit.d)<=1e-6&&i===tr.sel)))hit={d,i};}));e.stopPropagation();e.preventDefault();if(hit)sgPick(hit.i);return;}
     const onPoi=e.target&&e.target.closest&&e.target.closest('.poi');
     const ids=canTap(tr).slice();const last=tr.path.length?tr.path[tr.path.length-1].id:null;if(last&&!onPoi)ids.push(last);
     if(!ids.length)return;
@@ -776,17 +917,21 @@ function makeMapTask(q,store,changed){
   let toStart=false;
   function pulse(x,y){const r=(+H.params.poiR||8);const c=MapLib.sv('circle',{class:'m-pulse',cx:x,cy:y,r:r*1.2},H.gNum.parentNode);setTimeout(()=>c.remove(),3000);}
   function goStart(){const tr=trip();const o=nodeXY(pNode(tr.origin))||(PLACE[tr.origin]?[PLACE[tr.origin].x,PLACE[tr.origin].y]:null);if(!o)return;VP.focus(o[0],o[1],2.5);setTimeout(()=>pulse(o[0],o[1]),300);}
-  function follow(tr){const e=endNode(tr);const p=nodeXY(e);if(!p)return;
+  /* path by path: the map follows the dashed paths that can be tapped next, so they are always large enough to tap */
+  function zoomActive(tr){const e=endNode(tr),n=nodeXY(e),c=canTap(tr);if(!n||!c.length)return;const xs=[n[0]],ys=[n[1]];c.forEach(id=>SEGBY[id].pts.forEach(q=>{xs.push(q[0]);ys.push(q[1]);}));
+    let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const mn=60,cx=(x0+x1)/2,cy=(y0+y1)/2;if(x1-x0<mn){x0=cx-mn/2;x1=cx+mn/2;}if(y1-y0<mn){y0=cy-mn/2;y1=cy+mn/2;}VP.fitIn(x0,y0,x1,y1);}
+  function follow(tr){const e=endNode(tr);const p=nodeXY(e);if(!p)return;if(M.phase==='route'&&!inChooser(tr)&&canTap(tr).length)return;
     if(e===pNode(tr.dest)){const xs=[],ys=[];tr.path.forEach(s=>SEGBY[s.id].pts.forEach(q=>{xs.push(q[0]);ys.push(q[1]);}));if(xs.length)VP.fit(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys));return;}
     VP.ensure(p[0],p[1],0.2);}
   function tapPoi(id){const tr=trip();
     if(M.phase==='origin'){tr.origin=id;tr.dest=null;tr.path=[];M.phase='dest';M.msg='';}
     else if(M.phase==='dest'){if(id===tr.origin){tr.origin=null;tr.path=[];M.phase='origin';M.msg='';}else if(pNode(id)===pNode(tr.origin)){M.msg=T.map_samePlace;}else{tr.dest=id;M.phase='route';M.msg='';toStart=true;}}
+    else if(viaOn(tr)){viaTap(id);return;}
     else if(M.phase==='route'){if(id===tr.dest){tr.dest=null;M.phase='dest';M.msg='';}
       else if(id===tr.origin){resetTrip(tr);}
       else return;}
-    else return;render();if(toStart){toStart=false;goStart();}}
-  function tapSeg(id){if(M.phase!=='route')return;const tr=trip();
+    else return;render();if(toStart){toStart=false;if(!inChooser(trip()))goStart();}}
+  function tapSeg(id){if(M.phase!=='route')return;const tr=trip();if(inChooser(tr))return;if(viaOn(tr)){M.msg=T.map_viTapPlace;render();return;}
     if(tr.path.length&&tr.path[tr.path.length-1].id===id){tr.path.pop();M.msg='';render();return;}
     const ok=canTap(tr);
     if(!ok.includes(id)){M.msg=endNode(tr)===pNode(tr.dest)?T.map_reached:T.map_tapNext;render();return;}
@@ -806,30 +951,30 @@ function makeMapTask(q,store,changed){
   function afterWalk(){detCards=null;focusTo='panel';if(items.length&&walkSegs(M.t).length){M.phase='rate';M.r=0;M.msg='';focusTo='map';render();}else nextTrip();}
   /* map layer styling */
   let shownSeg=null;
-  function renderMap(){const tr=trip();const can=M.phase==='route'?canTap(tr):[];const rating=M.phase==='rate',done=M.phase==='done';
+  function renderMap(){const tr=trip();const can=M.phase==='route'&&!inChooser(tr)&&howOf(tr)!=='via'?canTap(tr):[];const rating=M.phase==='rate',done=M.phase==='done';
     const us=rating?walkSegs(M.t):[];const cur=rating?us[M.r]:null;const onSet=new Map();
     if(cur){if(shownSeg!==cur.id){shownSeg=cur.id;const pts=SEGBY[cur.id].pts,xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);VP.show(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys));}}else shownSeg=null;
     if(done)M.trips.forEach((t,ti)=>!t.skipped&&t.path.forEach(p=>{if(!onSet.has(p.id))onSet.set(p.id,ti);}));
-    else if(rating)tr.path.forEach(p=>onSet.set(p.id,M.t));else tr.path.forEach(p=>onSet.set(p.id,M.t));
+    else if(rating)tr.path.forEach(p=>onSet.set(p.id,M.t));else if(!inChooser(tr))tr.path.forEach(p=>onSet.set(p.id,M.t));   /* while suggestions are shown, the hand-drawn route is hidden (it is kept) */
     Object.entries(H.segG).forEach(([id,g])=>{g.setAttribute('class','seg'+(can.includes(id)?' can':'')+(onSet.has(id)?' on':'')+(rating&&cur&&id!==cur.id?' fade':'')+(cur&&id===cur.id?' cur':''));
       const v0=g.querySelector('.vis');v0.style.strokeOpacity='';v0.style.strokeWidth='';v0.style.animationDirection='';if(can.includes(id)){const e=endNode(tr),n=(MAP.nodes||[]).find(x=>x.id===e),P=SEGBY[id].pts,A=P[0],Z=P[P.length-1];if(n&&Math.hypot(A[0]-n.x,A[1]-n.y)>Math.hypot(Z[0]-n.x,Z[1]-n.y))v0.style.animationDirection='reverse';}v0.style.stroke=((done||rating)&&onSet.has(id))?tc(onSet.get(id)):'';});if(!done){const busy=new Set(tr.path.map(p=>p.id).concat(can));M.trips.forEach((t0,ti)=>{if(ti===M.t||t0.skipped||!t0.done)return;t0.path.forEach(p=>{if(busy.has(p.id))return;const g=H.segG[p.id];if(!g)return;const v=g.querySelector('.vis');v.style.stroke=tc(ti);v.style.strokeOpacity='0.95';v.style.strokeWidth=(+H.params.routeW||8)+'px';});});}
-    H.gNum.innerHTML='';H.gArrow.innerHTML='';
+    H.gNum.innerHTML='';H.gArrow.innerHTML='';drawSug();
     const lmPh=M.phase==='landmarks';
-    if(!rating&&!done&&!lmPh)tr.path.forEach((p,i)=>{const m=MapLib.ptAt(SEGBY[p.id].pts,.5);const g=MapLib.sv('g',{class:'num'},H.gNum);const nr=(cfg.badgeR===''||cfg.badgeR==null)?Math.max(3.2,H.params.poiR*1.5):Math.max(0,+cfg.badgeR),nf=(cfg.badgeFont===''||cfg.badgeFont==null)?+(nr*1.45).toFixed(2):Math.max(0,+cfg.badgeFont);MapLib.sv('circle',{cx:m.x,cy:m.y,r:nr},g);MapLib.sv('text',{x:m.x,y:+(m.y+nf*0.35).toFixed(2),'text-anchor':'middle',style:'font-size:'+nf+'px'},g,String(i+1));});
+    if(!rating&&!done&&!lmPh&&!inChooser(tr))tr.path.forEach((p,i)=>{const m=MapLib.ptAt(SEGBY[p.id].pts,.5);const g=MapLib.sv('g',{class:'num'},H.gNum);const nr=(cfg.badgeR===''||cfg.badgeR==null)?Math.max(3.2,H.params.poiR*1.5):Math.max(0,+cfg.badgeR),nf=(cfg.badgeFont===''||cfg.badgeFont==null)?+(nr*1.45).toFixed(2):Math.max(0,+cfg.badgeFont);{g.style.pointerEvents='auto';g.style.cursor=i===tr.path.length-1?'pointer':'default';g.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();if(VP.moved())return;numTap(i);});}MapLib.sv('circle',{cx:m.x,cy:m.y,r:nr},g);MapLib.sv('text',{x:m.x,y:+(m.y+nf*0.35).toFixed(2),'text-anchor':'middle',style:'font-size:'+nf+'px'},g,String(i+1));});
     /* landmark stars: tappable in the landmark step, chosen ones highlighted and numbered */
     {const chosen=done?new Set(M.trips.flatMap(t=>t.skipped?[]:t.landmarks)):new Set(M.phase==='origin'||M.phase==='dest'?[]:tr.landmarks);const rL=MapLib.lmRadius(H.params);
       Object.entries(H.lmG||{}).forEach(([id,g])=>{g.setAttribute('class','lmk'+(lmPh?' pick':'')+(chosen.has(id)?' sel':'')+(lmPh&&!chosen.has(id)?'':''));});
       lmTagG.innerHTML='';
       if(lmPh)tr.landmarks.forEach((id,i)=>{const l=LMK[id];if(!l)return;const g=MapLib.sv('g',{class:'lmtag'},lmTagG);MapLib.sv('circle',{cx:l.x,cy:l.y-rL*1.9,r:Math.max(6,rL*0.7)},g);MapLib.sv('text',{class:'n',x:l.x,y:l.y-rL*1.9+4,'text-anchor':'middle'},g,String(i+1));});}
-    if(cur){const pts=MapLib.orient(SEGBY[cur.id],cur.from);const a=MapLib.ptAt(pts,.3),b=MapLib.ptAt(pts,.7);const dx=b.y-a.y,dy=-(b.x-a.x),L=Math.hypot(dx,dy)||1,o=H.params.poiR*2.2;
+    if(false&&cur){const pts=MapLib.orient(SEGBY[cur.id],cur.from);const a=MapLib.ptAt(pts,.3),b=MapLib.ptAt(pts,.7);const dx=b.y-a.y,dy=-(b.x-a.x),L=Math.hypot(dx,dy)||1,o=H.params.poiR*2.2;
       MapLib.sv('path',{d:`M${a.x+dx/L*o} ${a.y+dy/L*o}L${b.x+dx/L*o} ${b.y+dy/L*o}`,stroke:'var(--m-ink)','stroke-width':3,fill:'none','marker-end':'url(#m-arw)'},H.gArrow);}
-    const pick=M.phase==='origin'||M.phase==='dest';
+    const pick=M.phase==='origin'||M.phase==='dest'||viaOn(tr);
     Object.entries(H.poiG).forEach(([id,g])=>{if(!g.classList.contains('poi')&&!g.classList.contains('pick')&&!g.classList.contains('o')&&!g.classList.contains('d')&&!g.dataset.od)return;
       if(PLACE[id]&&PLACE[id].od){let c='poi';if(!done){if(id===tr.origin)c+=' o';else if(id===tr.dest)c+=' d';else if(pick)c+=' pick';}g.setAttribute('class',c);}});
     legend.innerHTML='';
     const sp=(cls,col,txt)=>h('span',null,h('i',{class:'sw '+cls,style:{background:col}}),txt);
     if(done){M.trips.forEach((t,i)=>{if(!t.skipped)legend.append(sp('',tc(i),t.label));});}
-    else{legend.append(sp('dot','var(--m-origin)',T.map_startPin),sp('dot','var(--m-dest)',T.map_destPin),sp('','var(--m-route)',T.map_yourRoute),sp('','var(--m-tap)',T.map_tappable));M.trips.forEach((t0,i)=>{if(i!==M.t&&t0.done&&!t0.skipped&&!t0.unable)legend.append(h('span',{style:{opacity:'0.6'}},h('i',{class:'sw',style:{background:tc(i)}}),t0.label));});}
+    else{legend.append(sp('dot','var(--m-origin)',T.map_startPin),sp('dot','var(--m-dest)',T.map_destPin),...(M.phase!=='route'||inChooser(tr)?[]:[sp('','var(--m-route)',T.map_yourRoute)]),...(M.phase!=='route'||inChooser(tr)||howOf(tr)==='via'?[]:[sp('','var(--m-tap)',T.map_tappable)]));M.trips.forEach((t0,i)=>{if(i!==M.t&&t0.done&&!t0.skipped&&!t0.unable)legend.append(h('span',{style:{opacity:'0.6'}},h('i',{class:'sw',style:{background:tc(i)}}),t0.label));});}
     if((MAP.landmarks||[]).length)legend.append(h('span',null,h('b',{class:'lmsw',text:'✱'}),T.map_lmLegend));}
   /* side panel */
   const nm=id=>id&&PLACE[id]?PLACE[id].name:'';
@@ -840,20 +985,23 @@ function makeMapTask(q,store,changed){
   let detCards=null;
   function renderPanel(){const tr=trip();panel.innerHTML='';const eb=h('div',{class:'eyebrow',text:fmt(T.map_walkOf,{n:M.t+1,total:M.trips.length})+' · '+tr.label});
     panel.append(h('div',{class:'mt-progress','aria-hidden':'true'},h('div',{style:{width:progress()+'%'}})));
-    const msg=h('div',{class:'mt-msg',role:'status',text:M.msg});
+    const msg=h('div',{class:'mt-msg'+(M.msg&&M.msgInfo===M.msg?' info':''),role:'status',text:M.msg});
     if(M.phase==='origin'){panel.append(eb,h('h3',{text:tr.prompt||'Where does this walk start?'}),h('p',{class:'hint',text:T.map_pickStart}),
         (cfg.allowSkip!==false||M.t>0)?h('div',{class:'row'},M.t>0?h('button',{type:'button',class:'btn',text:'← '+T.map_prevWalk,on:{click:()=>openTrip(M.t-1)}}):null,
           h('button',{type:'button',class:'btn',text:T.map_cantRoute||"I can't draw this route",on:{click:cantRoute}}),cfg.allowSkip!==false?h('button',{type:'button',class:'btn',text:T.map_skip,on:{click:()=>{tr.skipped=true;tr.origin=tr.dest=null;tr.path=[];tr.landmarks=[];tr.lmNone=false;nextTrip();}}}):null):null);}
     else if(M.phase==='dest'){panel.append(eb,h('h3',{text:T.map_destQ}),od(tr),h('p',{class:'hint',text:T.map_destHint}),h('div',{class:'row'},pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{tr.origin=null;tr.path=[];M.phase='origin';render();})));}
+    else if(M.phase==='route'&&inChooser(tr)){panel.append(eb,h('h3',{text:T.map_sgQ}),od(tr),h('p',{class:'hint',text:T.map_sgHint}),...sgPanel(tr));}
     else if(M.phase==='route'){const reached=endNode(tr)===pNode(tr.dest);
-      panel.append(eb,h('h3',{text:T.map_routeQ}),od(tr),h('p',{class:'hint',text:T.map_routeHint}),
-        h('div',{class:'chiplist'},tr.path.length?tr.path.map((s,i)=>h('span',{class:'chip',text:(i+1)+' · '+(SEGBY[s.id].name||s.id)})):h('span',{class:'hint',text:T.map_noPaths})),
-        h('div',{class:'row'},h('button',{type:'button',class:'btn',disabled:!tr.path.length,text:T.map_undo,on:{click:()=>{tr.path.pop();M.msg='';render();}}}),
-          h('button',{type:'button',class:'btn',disabled:!tr.path.length,text:T.map_clear,on:{click:()=>{tr.path=[];render();}}}),
-          h('button',{type:'button',class:'btn',text:T.map_reset,on:{click:()=>{resetTrip(tr);render();}}}),
-          pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{resetTrip(tr);render();}),
-          pinBtn('dest','#C2253B',T.map_changeDest,()=>{tr.dest=null;M.phase='dest';M.msg='';render();}),
-          h('button',{type:'button',class:'btn primary',disabled:!reached,text:reached?T.map_done:T.map_reach,on:{click:afterRoute}})));}
+      const sum=()=>{const st=sgStats(tr.path);return h('div',{class:'rsum'},tr.path.length?h('span',null,h('strong',{text:st.m+' m'}),' · '+(tr.path.length===1?T.map_sgPaths1:fmt(T.map_sgPathsN,{n:tr.path.length}))+' · '+(st.turns===1?T.map_sgTurns1:st.turns===0?T.map_sgTurns0:fmt(T.map_sgTurnsN,{n:st.turns}))):h('span',{class:'hint',text:T.map_noPaths}));};
+      panel.append(eb,h('h3',{text:tr.editing?T.map_edTitle:T.map_routeQ}),od(tr),h('p',{class:'hint',text:tr.editing?T.map_edIntro:(viaOn(tr)?T.map_viHint:T.map_routeHint)}),howBar(tr),
+        tr.editing?h('ol',{class:'edsteps'},[T.map_ed1,T.map_ed2,T.map_ed3].map(t=>h('li',{text:t.replace(/^[^ ]+ /,'')}))):null,
+        viaOn(tr)?viaChips(tr):null,viaOn(tr)&&!tr.path.length?null:sum(),
+        h('button',{type:'button',class:'btn primary wide',disabled:!reached,text:reached?T.map_done:T.map_reach,on:{click:afterRoute}}),
+        h('div',{class:'row grid2'},h('button',{type:'button',class:'btn',disabled:!tr.path.length,text:T.map_undo,on:{click:()=>{if(viaOn(tr)){viaUndo();return;}tr.path.pop();tr.manual=true;M.msg='';render();}}}),
+          h('button',{type:'button',class:'btn',disabled:!tr.path.length,text:T.map_clear,on:{click:()=>{tr.path=[];tr.stops=[];tr.editing=false;tr.manual=true;render();}}}),null),
+        h('div',{class:'row grid3'},pinBtn('origin','#1E8A4C',T.map_changeStart,()=>{resetTrip(tr);render();}),
+          pinBtn('dest','#C2253B',T.map_changeDest,()=>{tr.dest=null;tr.path=[];tr.stops=[];M.phase='dest';M.msg='';render();}),
+          h('button',{type:'button',class:'btn',text:T.map_reset,on:{click:()=>{resetTrip(tr);render();}}})));}
     else if(M.phase==='landmarks'){
       panel.append(eb,h('h3',{text:T.map_lmQ}),od(tr),h('p',{class:'hint',text:fmt(T.map_lmHint,{n:maxLm})}),
         h('div',{class:'lmchips'},tr.landmarks.length?tr.landmarks.map((id,i)=>lmWrap(id,h('div',{class:'lmchip'},h('span',{class:'lmnum',text:String(i+1)}),h('strong',{text:(LMK[id]&&LMK[id].name)||id}),
@@ -896,7 +1044,9 @@ function makeMapTask(q,store,changed){
   function detNext(aq){if(!aq||/^(number|text|textarea)$/.test(aq.type))return;clearTimeout(detNext.t);detNext.t=setTimeout(()=>{if(M.phase!=='details'||!detCards)return;
     const nx=detCards.find(c=>!c.el.hidden&&isEmpty(trip().details[c.q.name]));jump(nx?nx.el:panel.querySelector('.row .btn.primary'),'nearest');},220);}
   function render2msg(){const m=panel.querySelector('.mt-msg');if(m)m.textContent=M.msg;}
-  function render(){const was=matchMedia('(max-width:900px)').matches?VP.wrap.getBoundingClientRect():null;renderMap();renderPanel();if(!focusTo&&was&&was.height&&was.bottom>0&&was.top<innerHeight){const d=VP.wrap.getBoundingClientRect().top-was.top;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'});}if(focusTo){const f=focusTo;focusTo=null;if(typeof f==='function'){const el=f();if(el)jump(el,'nearest');}else jump(f==='map'?VP.wrap:panel);}if(M.phase==='done')push();else if(M.phase!=='origin'||M.t>0||trip().path.length||trip().origin)push();}
+  function render(){M.trips.forEach(t=>{if(!(t.origin&&t.dest))t.sgKey=null;});const was=matchMedia('(max-width:900px)').matches?VP.wrap.getBoundingClientRect():null;renderMap();renderPanel();
+    {const tr=trip();if(M.phase==='route'&&!inChooser(tr)){const c=canTap(tr),key=M.t+'|'+tr.origin+'|'+tr.dest+'|'+tr.path.length+'|'+endNode(tr);if(c.length&&M.zk!==key){M.zk=key;zoomActive(tr);}}else M.zk=null;}
+    if(!focusTo&&was&&was.height&&was.bottom>0&&was.top<innerHeight){const d=VP.wrap.getBoundingClientRect().top-was.top;if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'});}if(focusTo){const f=focusTo;focusTo=null;if(typeof f==='function'){const el=f();if(el)jump(el,'nearest');}else jump(f==='map'?VP.wrap:panel);}if(M.phase==='done')push();else if(M.phase!=='origin'||M.t>0||trip().path.length||trip().origin)push();}
   render();
   return{el:wrap,validate:()=>M.phase==='done'?null:(q.required!==false?T.map_unfinished:null),incomplete:()=>M.phase!=='done'};
 }
